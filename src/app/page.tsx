@@ -9,11 +9,11 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       <Hero />
-       <About />
-       <Services />
-       <Experience />
-       <Conocimientos />
-       <Contact />
+      <About />
+      <Services />
+      <Experience />
+      <Conocimientos />
+      <Contact />
     </div>
   );
 }

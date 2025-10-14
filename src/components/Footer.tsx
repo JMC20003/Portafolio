@@ -1,68 +1,104 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="bg-neutral-900 dark:bg-gray-900 text-amber-50 dark:text-gray-300 py-10">
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+    <footer className="bg-[var(--background)] text-[var(--foreground)] border-t border-gray-300 dark:border-gray-800 py-10 transition-all">
+      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         {/* Sección Izquierda - Marca */}
-        <div>
-          <h2 className="text-xl font-bold text-white dark:text-white mb-2">
+        <div className="flex flex-col items-start space-y-2">
+          <h2 className="text-xl font-bold text-indigo-400">
             Josue Moreira Campos
           </h2>
-          <p className="text-sm text-amber-100 dark:text-gray-400">
-            Desarrollador Web Fullstack 🚀 <br />
+          <p className="text-sm  leading-relaxed">
+            Desarrollador Web Fullstack Junior <br />
             Creando soluciones modernas y minimalistas.
           </p>
         </div>
 
         {/* Sección Centro - Navegación */}
-        <div className="flex flex-col items-start md:items-center">
-          <h3 className="text-lg font-semibold mb-3">Navegación</h3>
+        <div className="flex flex-col items-start md:items-center space-y-2">
+          <h3 className="text-lg font-semibold">Navegación</h3>
           <ul className="space-y-2 text-sm">
-            <li><a href="#home" className="hover:text-blue-500 transition">Inicio</a></li>
-            <li><a href="#about" className="hover:text-blue-500 transition">Sobre mí</a></li>
-            <li><a href="#projects" className="hover:text-blue-500 transition">Proyectos</a></li>
-            <li><a href="#contact" className="hover:text-blue-500 transition">Contacto</a></li>
+            <li>
+              <a href="#" className="hover:text-indigo-500 transition">
+                Inicio
+              </a>
+            </li>
+            <li>
+              <a href="#about" className="hover:text-indigo-500 transition">
+                Sobre mí
+              </a>
+            </li>
+            <li>
+              <a href="#projects" className="hover:text-indigo-500 transition">
+                Proyectos
+              </a>
+            </li>
+            <li>
+              <a
+                href="#experience"
+                className="hover:text-indigo-500 transition"
+              >
+                Experiencia
+              </a>
+            </li>
+            <li>
+              <a href="#skills" className="hover:text-indigo-500 transition">
+                Conocimientos
+              </a>
+            </li>
+            <li>
+              <a href="#contact" className="hover:text-indigo-500 transition">
+                Contacto
+              </a>
+            </li>
           </ul>
         </div>
 
         {/* Sección Derecha - Contacto */}
-        <div className="flex flex-col items-start md:items-end">
-          <h3 className="text-lg font-semibold mb-3">Conéctate</h3>
-          <div className="flex space-x-4 mb-3">
+        <div className="flex flex-col items-start md:items-end space-y-2">
+          <h3 className="text-lg font-semibold">Conéctate</h3>
+          <div className="flex space-x-4">
             <a
-              href="mailto:tuemail@example.com"
-              className="hover:text-blue-500 transition"
+              href="mailto:u202123541@gmail.com?subject=Contacto%20desde%20tu%20portafolio&body=Hola%20Josue,%20quiero%20saber%20más%20sobre%20tu%20trabajo."
+              className="hover:text-indigo-500 transition"
             >
               <FaEnvelope size={20} />
             </a>
+
             <a
-              href="https://github.com/tuusuario"
+              href="https://github.com/JMC20003"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-black dark:hover:text-white transition"
+              className="hover:text-indigo-500 transition"
             >
               <FaGithub size={20} />
             </a>
             <a
-              href="https://www.linkedin.com/in/tuusuario/"
+              href="https://www.linkedin.com/in/josue-benjamin-moreira-campos"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-blue-600 transition"
+              className="hover:text-indigo-500 transition"
             >
               <FaLinkedin size={20} />
             </a>
+            <a
+              href="https://wa.me/51960506672?text=Hola%20Josue,%20quiero%20contactarte"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-indigo-500 transition"
+            >
+              <FaWhatsapp size={20} />
+            </a>
           </div>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            📍 Lima, Perú
-          </p>
+          <p className="text-sm opacity-70">📍 Lima, Perú</p>
         </div>
       </div>
 
       {/* Línea divisoria y copyright */}
-      <div className="mt-8 border-t border-gray-300 dark:border-gray-700 pt-4 text-center text-sm text-gray-500 dark:text-gray-400">
-        © {new Date().getFullYear()} Josue Moreira Campos. Todos los derechos reservados.
+      <div className="mt-8 border-t border-gray-200 dark:border-gray-700 pt-4 text-center text-sm opacity-70">
+        © {new Date().getFullYear()} Josue Moreira Campos. Todos los derechos
+        reservados.
       </div>
     </footer>
   );

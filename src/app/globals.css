@@ -1,37 +1,68 @@
 @import "tailwindcss";
 
+/* variables de tema */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* modo oscuro (cuando <html> tiene la clase .dark) */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Body usando variables (sin @apply) */
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Ocultar scrollbar pero mantener scroll funcional */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* helpers para que puedas usar clases Tailwind habituales para contraste si lo necesitas */
+.bg-theme { background-color: var(--background); }
+.text-theme { color: var(--foreground); }
+
+/* gradiente de ejemplo (opcional) */
+.theme-gradient {
+  background: linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 60%, var(--accent) 40%) 100%);
+  transition: background 0.45s ease;
 }
 
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE y Edge */
-  scrollbar-width: none;     /* Firefox */
+/* panel translúcido (glass) para usar encima del fondo */
+.panel-glass {
+  background: rgba(255,255,255,0.72);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.12);
+  backdrop-filter: blur(6px);
+}
+.dark .panel-glass {
+  background: rgba(10,10,10,0.56);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
 }
 
