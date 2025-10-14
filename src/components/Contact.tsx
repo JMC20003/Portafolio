@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "emailjs-com";
-import { Mail, User, MessageSquare, Send, Phone } from "lucide-react";
+import { Mail, User, MessageSquare, Phone } from "lucide-react";
 
 export default function Contact() {
   const form = useRef<HTMLFormElement>(null);
@@ -18,10 +18,10 @@ export default function Contact() {
 
     try {
       await emailjs.sendForm(
-        "service_cx8bprm",     // 👈 reemplaza con tu Service ID
-        "template_c5qll7g",    // 👈 reemplaza con tu Template ID
+        "service_cx8bprm",     // Service ID
+        "template_c5qll7g",    // Template ID
         form.current,
-        "D6PtS7S7LjAdt3GwU"      // 👈 reemplaza con tu Public Key
+        "D6PtS7S7LjAdt3GwU"      //  Public Key
       );
       setStatus("success");
       form.current.reset();
